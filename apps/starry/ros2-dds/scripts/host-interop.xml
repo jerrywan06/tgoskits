@@ -1,0 +1,26 @@
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain>
+    <General>
+      <Transport>tcp</Transport>
+      <Interfaces>
+        <NetworkInterface autodetermine="true" multicast="false" />
+      </Interfaces>
+      <ExternalNetworkAddress>10.0.2.2</ExternalNetworkAddress>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <TCP>
+      <Port>${STARRY_HOST_PORT}</Port>
+      <AlwaysUsePeeraddrForUnicast>true</AlwaysUsePeeraddrForUnicast>
+    </TCP>
+    <Discovery>
+      <SPDPInterval>250 ms</SPDPInterval>
+      <ParticipantIndex>0</ParticipantIndex>
+      <Peers>
+        <Peer Address="tcp/127.0.0.1:${STARRY_GUEST_PORT}" />
+      </Peers>
+    </Discovery>
+    <Internal>
+      <WriterLingerDuration>0 s</WriterLingerDuration>
+    </Internal>
+  </Domain>
+</CycloneDDS>

@@ -1,0 +1,32 @@
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain>
+    <General>
+      <Transport>udp</Transport>
+      <MaxMessageSize>1400 B</MaxMessageSize>
+      <MaxRexmitMessageSize>1400 B</MaxRexmitMessageSize>
+      <FragmentSize>1200 B</FragmentSize>
+      <Interfaces>
+        <NetworkInterface address="127.0.0.1" multicast="false" />
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>0</ParticipantIndex>
+      <SPDPInterval>200 ms</SPDPInterval>
+      <Peers>
+        <Peer Address="udp/127.0.0.1:${STARRY_TALKER_PORT}" />
+      </Peers>
+      <Ports>
+        <Base>${STARRY_LISTENER_PORT}</Base>
+        <DomainGain>0</DomainGain>
+        <ParticipantGain>0</ParticipantGain>
+        <UnicastMetaOffset>0</UnicastMetaOffset>
+        <UnicastDataOffset>0</UnicastDataOffset>
+      </Ports>
+    </Discovery>
+    <Internal>
+      <MultipleReceiveThreads>false</MultipleReceiveThreads>
+      <WriterLingerDuration>0 s</WriterLingerDuration>
+    </Internal>
+  </Domain>
+</CycloneDDS>
